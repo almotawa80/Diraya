@@ -1162,6 +1162,18 @@ html{scroll-behavior:auto}
 .gzme{position:relative;margin-top:.8rem;background:linear-gradient(#2fd8c3,#17a796);border:2px solid #F2B731;color:#fff;box-shadow:0 6px 14px rgba(0,0,0,.35);z-index:3}
 .gzme i{background:#0e5d54;color:#fff}.gzme span{font-size:1.05rem}
 #prizes .pgnote,#lead .pgnote{color:#B9BCD3}
+/* wide screens (iPhone Duo / tablets): map fills the width, other screens stay phone-width (Khalid 2026-11-28) */
+@media (min-width:520px){
+ .app{max-width:none}
+ .app>.screen:not(#home){width:100%;max-width:428px;margin-inline:auto}
+ #home>*:not(.map){width:100%;max-width:428px;margin-inline:auto;box-sizing:border-box}
+ #home .map.world{--mw:min(100vw,820px);width:var(--mw)!important;margin-inline:calc((100% - var(--mw))/2)!important}
+ #home .map.world .stg .lab b{font-size:calc(var(--mw)*.039)}
+ #home .map.world .stg .lab{padding:.2em .8em;border-width:2px}
+ #home .map.world .stg .num{width:calc(var(--mw)*.07);height:calc(var(--mw)*.07);font-size:calc(var(--mw)*.037)}
+ #home .map.world .stg .stgo{font-size:calc(var(--mw)*.039)}
+ .nav{max-width:600px}
+}
 </style>
 
 <div class="app" dir="rtl" lang="ar" id="app">
