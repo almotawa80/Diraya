@@ -132,23 +132,18 @@
 #vsplash{position:fixed;inset:0;z-index:120;background:#0E1430;display:flex;align-items:center;justify-content:center;transition:opacity .5s}
 #vsplash.out{opacity:0;pointer-events:none}
 #vsplash video{width:100%;height:100%;object-fit:cover;display:block}
-#vsplash button{position:absolute;font-family:Cairo,sans-serif;font-weight:700;font-size:.95rem;color:#F6F6F0;background:rgba(14,20,48,.6);border:1px solid rgba(227,190,124,.6);border-radius:999px;padding:.4rem 1rem;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);cursor:pointer}
-#vsplash .vsSkip{top:calc(env(safe-area-inset-top,0px) + 14px);left:14px}
-#vsplash .vsSnd{bottom:calc(env(safe-area-inset-bottom,0px) + 18px);left:50%;transform:translateX(-50%)}
 #splash.quick *{animation:none!important}#splash.quick .spLine{width:7rem}
 @media (prefers-reduced-motion:reduce){#splash *{animation:none!important}#splash .spLine{width:7rem}}
-</style></head><body><div id="vsplash" hidden><video playsinline muted preload="auto" poster="video/splash-poster.jpg"><source src="video/splash.mp4" type="video/mp4"></video><button class="vsSkip" type="button">تخطي</button><button class="vsSnd" type="button" hidden>🔊 شغّل الصوت</button></div><script>
-/* Bu Heela video splash: every launch, tap تخطي to skip (Khalid 2026-11-28) */
-(function(){var K='waai.vsplash',force=/[?&]vid\b/.test(location.search),seen=false;try{seen=localStorage.getItem(K)==='1'}catch(e){}
- var w=document.getElementById('vsplash'),v=w.querySelector('video'),snd=w.querySelector('.vsSnd'),done=false;w.hidden=false;
- function end(){if(done)return;done=true;try{localStorage.setItem(K,'1')}catch(e){}try{v.pause()}catch(e){}w.classList.add('out');setTimeout(function(){if(w.parentNode)w.parentNode.removeChild(w)},550)}
- w.querySelector('.vsSkip').onclick=function(ev){ev.stopPropagation();end()};
- snd.onclick=function(ev){ev.stopPropagation();v.muted=false;try{v.currentTime=0}catch(e){}v.play();snd.hidden=true};
+</style></head><body><div id="vsplash" hidden><video playsinline muted preload="auto" poster="video/splash-poster.jpg"><source src="video/splash.mp4" type="video/mp4"></video></div><script>
+/* Bu Heela video splash: every launch, no buttons; a tap anywhere turns the sound on (browsers block autoplay sound) (Khalid 2026-11-28) */
+(function(){var w=document.getElementById('vsplash'),v=w.querySelector('video'),done=false;w.hidden=false;
+ function end(){if(done)return;done=true;try{v.pause()}catch(e){}w.classList.add('out');setTimeout(function(){if(w.parentNode)w.parentNode.removeChild(w)},550)}
+ function snd(){if(done)return;v.muted=false;var q=v.play();if(q&&q.catch)q.catch(function(){})}
+ w.addEventListener('pointerdown',snd);w.addEventListener('touchstart',snd,{passive:true});w.addEventListener('click',function(ev){ev.stopPropagation();snd()});
  v.addEventListener('ended',end);v.addEventListener('error',end,true);
  v.muted=false;var p=v.play();
- if(p&&p.catch)p.catch(function(){v.muted=true;snd.hidden=false;var q=v.play();if(q&&q.catch)q.catch(function(){snd.hidden=false})});
- setTimeout(function(){if(!done&&v.paused&&v.currentTime===0&&snd.hidden)end()},4000);
- setTimeout(end,30000)})();
+ if(p&&p.catch)p.catch(function(){v.muted=true;var q=v.play();if(q&&q.catch)q.catch(function(){end()})});
+ setTimeout(end,20000)})();
 </script><div id="splash" aria-hidden="true" style="position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#1F2756;color:#F6F6F0;font-family:Cairo,sans-serif"><div class="spShield"><img src="img/logo.png" alt="" style="width:100%;display:block"><div class="spShine"></div></div><h2>واعي</h2><p>لنكن على دراية</p><div class="spLine"></div></div><script>try{if(/[?&]v=/.test(location.search)){document.getElementById('splash').className='quick'}}catch(e){}</script>
 <title>واعي</title>
 <meta name="claude:viewport-fit-sides" content="cover">
