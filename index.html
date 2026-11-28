@@ -1176,6 +1176,10 @@ html{scroll-behavior:auto}
  #home .map.world .stg .stgo{font-size:calc(var(--mw)*.039)}
  .nav{max-width:600px}
 }
+@media (min-width:520px) and (orientation:landscape){
+ #home .map.world{--mw:min(100vw,600px,82vh)}
+ body:has(#home:not([hidden]))::before{content:"";position:fixed;inset:-40px;z-index:-1;background:url(img/map/bg2.webp?v=s) center 70%/cover no-repeat;filter:blur(26px) brightness(.5) saturate(1.2);pointer-events:none}
+}
 </style>
 
 <div class="app" dir="rtl" lang="ar" id="app">
