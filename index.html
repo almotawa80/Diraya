@@ -2153,7 +2153,7 @@ function startTut(){
 function endTut(skip){
  timer.id++;store.tut=1;store.seenM=store.seenM||{};store.seenM.swipe=1;save(store);S.tut=false;$('stage').classList.remove('tut');$('bIn').classList.remove('glow');
  var sk=$('skipTut');if(sk)sk.remove();
- stopAll();renderHome();show('home');if(!skip)toast(gx('{جاهز|جاهزة}! {اضغط|اضغطي} المرحلة الأولى على الخريطة'));try{homeGlide()}catch(e){}
+ stopAll();renderHome();show('home');if(!skip)toast(gx('{جاهز|جاهزة}! {اضغط|اضغطي} المرحلة الأولى على الخريطة'));try{homeGlide(1)}catch(e){}
 }
 function tutJudge(how){
  var it=S.items[S.i],card=$('card');
@@ -2290,7 +2290,7 @@ function openIntro(){var o=document.createElement('div');o.id='intro';o.classNam
   if(step===2){var fb=$('inFb'),hit=false;[].forEach.call(o.querySelectorAll('.inmsg span'),function(sp){sp.onclick=function(){if(hit)return;if(sp.dataset.k==='1'){hit=true;sp.classList.add('hit');o.querySelector('.intap').classList.add('done');var ic=o.querySelector('.incoach');if(ic)ic.style.display='none';var hh=sp.querySelector('.hand');if(hh)hh.remove();sfx.hit(3);buzz(25);fb.className='intfb ok';fb.innerHTML='<b>صح! هذي الحيلة</b>ما في بنك ولا جهة تطلب رقمك السري (PIN).<button class="gotit" id="inGo">وعيت</button>';$('inGo').onclick=function(){sfx.hit(2);step=3;draw()}}else{sfx.bad&&sfx.bad();sp.classList.remove('no');void sp.offsetWidth;sp.classList.add('no');fb.className='intfb no';fb.textContent='مو هذي. '+G('دوّر','دوّري')+' على الطلب الغريب.'}}});return}
   var ih=$('inH');if(ih){ih.onclick=function(e){e.stopPropagation();$('inHc').hidden=false;ih.hidden=true;sfx.hit(2)};ih.addEventListener('pointerdown',function(e){e.stopPropagation()})}var c=$('inC'),x0=null,dx=0,pid=null,sy=c.querySelector('.st.y'),sn=c.querySelector('.st.n'),done=false;
   function pick(right){if(done)return;done=true;sfx.hit(right?3:2);buzz(25);c.style.transition='transform .3s,opacity .3s';c.style.transform='translateX('+(right?420:-420)+'px) rotate('+(right?18:-18)+'deg)';c.style.opacity=0;
-   setTimeout(function(){if(step===0){store.fem=right?0:1;S.fem=!right;save(store);step=1;draw()}else{fin();close(function(){if(right){try{homeGlide()}catch(e){}}else startTut()})}},260)}
+   setTimeout(function(){if(step===0){store.fem=right?0:1;S.fem=!right;save(store);step=1;draw()}else{fin();close(function(){if(right){try{homeGlide(1)}catch(e){}}else startTut()})}},260)}
   c.addEventListener('pointerdown',function(e){x0=e.clientX;dx=0;pid=e.pointerId});
   c.addEventListener('pointermove',function(e){if(x0===null||e.pointerId!==pid)return;dx=e.clientX-x0;if(Math.abs(dx)>8){c.classList.add('drag');try{c.setPointerCapture(pid)}catch(_){}c.style.transform='translateX('+dx+'px) rotate('+(dx/22)+'deg)';sy.style.opacity=Math.max(0,Math.min(1,dx/80));sn.style.opacity=Math.max(0,Math.min(1,-dx/80))}});
   function end(){if(x0===null)return;x0=null;if(Math.abs(dx)>70)pick(dx>0);else{c.classList.remove('drag');c.style.transform='';sy.style.opacity=0;sn.style.opacity=0}}
@@ -2628,7 +2628,8 @@ function btEnd(){if(!BT)return;clearTimeout(BT.to);clearInterval(BT.clk);var dea
 function pgHead(ic,t,sub){return '<div class="ph"><span class="phi"><img src="img/map/'+ic+'.webp?v=s" alt=""></span><div class="pht"><h1>'+t+'</h1><small>'+sub+'</small></div></div>'}
 (function(){var m=/[?&]ph=(\d)/.exec(location.search);document.documentElement.setAttribute('data-ph',m?m[1]:'2')})();
 /* after the splash: glide from the top of home down to the current stage (Khalid 2026-11-27) */
-function homeGlide(){var h=$('home'),se=$('stage-'+S.sel);if(!h||h.hidden||SCR!=='home'||!se)return;
+function homeGlide(top){var h=$('home'),se=$('stage-'+S.sel);if(!h||h.hidden||SCR!=='home'||!se)return;
+ if(top)h.scrollTop=0;/* start from the top of the map (Khalid 2026-11-28) */
  var y0=h.scrollTop,hr=h.getBoundingClientRect(),r=se.getBoundingClientRect(),y1=Math.max(0,Math.min(h.scrollHeight-h.clientHeight,y0+r.top-hr.top-(h.clientHeight-r.height)/2-30));
  var d=y1-y0,t0=0,dur=Math.min(2800,Math.max(1800,Math.abs(d)*3.2)),stop=false;function halt(){stop=true}
  h.addEventListener('touchstart',halt,{once:true,passive:true});h.addEventListener('wheel',halt,{once:true,passive:true});
@@ -2712,7 +2713,7 @@ function renderLead(t){LBT=t=t||'week';var L=lbList(t),me=myPts(t),rank=1;L.forE
   '<p class="pgnote">الترتيب الحالي أرقام توضيحية لين نربطه بالأرقام الحقيقية.'+(t==='duel'?' النقاط هنا: أعلى نتيجة لك في معركة الحيل.':'')+'</p>';
  $('lead').innerHTML=gx(h);[].forEach.call($('lead').querySelectorAll('.gztabs button'),function(b){b.onclick=function(){renderLead(b.dataset.l)}});[].forEach.call($('lead').querySelectorAll('.gzscope button'),function(b){b.onclick=function(){LBS=b.dataset.s;renderLead(LBT)}})}
 /* splash: show about 2.4 s once per launch, tap to skip */
-(function(){var sp=$('splash');if(!sp)return;var gone=false;function hide(){if(gone)return;gone=true;sp.classList.add('out');setTimeout(homeGlide,450);setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp)},500)}
+(function(){var sp=$('splash');if(!sp)return;var gone=false;function hide(){if(gone)return;gone=true;sp.classList.add('out');setTimeout(function(){homeGlide(1)},450);setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp)},500)}
  var name=(store&&store.fem)?'واعية':'واعي';var h=sp.querySelector('h2');if(h)h.textContent=name;
  sp.addEventListener('click',hide);
  /* wait for the map images so the home map appears complete (Khalid 2026-11-26) */
